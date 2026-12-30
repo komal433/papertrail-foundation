@@ -16,11 +16,14 @@
     "zod": "^3"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22",
     "@types/react": "^19",
+    "postcss": "^8.5.35",
     "prisma": "^6.2.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4",
     "typescript": "^5",
-    "vitest": "^3",
-    "tsx": "^4"
+    "vitest": "^3"
   }
 }
