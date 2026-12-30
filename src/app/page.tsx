@@ -24,6 +24,7 @@ export default async function Dashboard({ searchParams }: Props) {
     <main>
       <h1 className="text-2xl font-bold">PaperTrail</h1>
       <p className="text-gray-500">Today: {TODAY}</p>
+      <a href="/priority" className="underline">Top 10 to work on</a>
 
       <div className="my-4 flex gap-3">
         {stats.map(([name, count]) => (

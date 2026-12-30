@@ -9,3 +9,10 @@ export function addWorkingDays(start: string, days: number): string {
   }
   return d.toISOString().slice(0, 10);
 }
+
+// Working days after `from`, up to and including `to`. Zero if `to` is not later.
+export function workingDaysBetween(from: string, to: string): number {
+  let count = 0;
+  while (addWorkingDays(from, count + 1) <= to) count++;
+  return count;
+}
