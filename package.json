@@ -2,9 +2,9 @@
   "name": "papertrail",
   "private": true,
   "scripts": {
-    "setup": "node -e \"require('fs').copyFileSync('.env.example','.env')\" && prisma db push && npm run seed",
-    "dev": "next dev",
-    "build": "next build",
+    "setup": "node -e \"require('fs').copyFileSync('.env.example','.env')\" && prisma db push && npm run seed && npm test",
+    "dev": "prisma generate && next build",
+    "build": "prisma generate && next build",
     "test": "vitest run",
     "seed": "tsx prisma/seed.ts"
   },
