@@ -1,0 +1,12 @@
+{
+  "name": "papertrail",
+  "private": true,
+  "scripts": {
+    "setup": "node -e \"require('fs').copyFileSync('.env.example','.env')\" && prisma db push",
+    "dev": "next dev",
+    "build": "next build",
+    "test": "vitest run"
+  },
+  "dependencies": { "@prisma/client": "^6.2.0", "next": "^15", "react": "^19", "react-dom": "^19", "zod": "^3" },
+  "devDependencies": { "@types/node": "^22", "@types/react": "^19", "prisma": "^6.2.0", "typescript": "^5", "vitest": "^3" }
+}
