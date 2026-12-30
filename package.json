@@ -2,11 +2,25 @@
   "name": "papertrail",
   "private": true,
   "scripts": {
-    "setup": "node -e \"require('fs').copyFileSync('.env.example','.env')\" && prisma db push",
+    "setup": "node -e \"require('fs').copyFileSync('.env.example','.env')\" && prisma db push && npm run seed",
     "dev": "next dev",
     "build": "next build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed": "tsx prisma/seed.ts"
   },
-  "dependencies": { "@prisma/client": "^6.2.0", "next": "^15", "react": "^19", "react-dom": "^19", "zod": "^3" },
-  "devDependencies": { "@types/node": "^22", "@types/react": "^19", "prisma": "^6.2.0", "typescript": "^5", "vitest": "^3" }
+  "dependencies": {
+    "@prisma/client": "^6.2.0",
+    "next": "^15",
+    "react": "^19",
+    "react-dom": "^19",
+    "zod": "^3"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "prisma": "^6.2.0",
+    "typescript": "^5",
+    "vitest": "^3",
+    "tsx": "^4"
+  }
 }
