@@ -2,10 +2,10 @@ import { db } from "../lib/db";
 import { TODAY } from "../lib/config";
 import { toRows, filterRows } from "../lib/dashboard";
 import { FLOW } from "../lib/transitions";
+import { label } from "../lib/label";
 
 export const dynamic = "force-dynamic"; // always read the latest orders
 
-const label = (s: string) => s.replaceAll("_", " ");
 const badge: Record<string, string> = { LATE: "bg-red-100 text-red-800", AT_RISK: "bg-amber-100 text-amber-800" };
 
 type Props = { searchParams: Promise<{ stage?: string; risk?: string }> };
@@ -58,7 +58,7 @@ export default async function Dashboard({ searchParams }: Props) {
           <tbody>
             {shown.map((o) => (
               <tr key={o.reference} className="border-b">
-                <td className="p-2">{o.reference}</td>
+                <td className="p-2"><a className="underline" href={`/orders/${o.reference}`}>{o.reference}</a></td>
                 <td className="p-2">{o.customerName}</td>
                 <td className="p-2">{label(o.service)}</td>
                 <td className="p-2">{label(o.stage)}</td>
